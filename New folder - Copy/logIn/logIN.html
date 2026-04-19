@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="../bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header id="mainHeader">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-between py-3 mb-0">
+            <!-- Logo - Left Side -->
+            <a href="/" class="d-flex align-items-center text-dark text-decoration-none">
+                <img src="../img/119795-OQD2JI-578.jpg" alt="Logo" class="logo me-2" width="40" height="40">
+            </a>
+
+            <!-- Desktop Navigation - Center -->
+            <ul class="nav desktop-nav d-none d-lg-flex">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link">Features</a></li>
+                <li><a href="#" class="nav-link">Pricing</a></li>
+                <li><a href="#" class="nav-link">FAQs</a></li>
+                <li><a href="#" class="nav-link">About</a></li>
+            </ul>
+
+            <!-- Desktop Login Button - Right -->
+            <div class="desktop-nav d-none d-lg-block">
+                
+            </div>
+
+            <!-- Hamburger Menu Button - Right on Mobile -->
+            <div class="mobile-menu-toggle d-lg-none">
+                <button class="hamburger-btn" type="button" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-content">
+                <ul class="mobile-nav">
+                    <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+                    <li><a href="#" class="mobile-nav-link">Features</a></li>
+                    <li><a href="#" class="mobile-nav-link">Pricing</a></li>
+                    <li><a href="#" class="mobile-nav-link">FAQs</a></li>
+                    <li><a href="#" class="mobile-nav-link">About</a></li>
+                </ul>
+                <div class="mobile-menu-actions">
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <main>
+        <section class="py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-5 col-md-7">
+                        <div class="card auth-card shadow-sm">
+                            <div class="card-body p-4 p-md-5">
+                                <h2 class="h4 mb-1 text-center" id="loginTitle">Welcome back</h2>
+                                <p class="text-secondary text-center mb-4" id="loginSubtitle">Sign in to your account</p>
+
+                                <div id="loginError" class="alert alert-danger d-none" role="alert"></div>
+
+                                <form id="loginForm" novalidate>
+                                    <div class="mb-3">
+                                        <label for="emailInput" class="form-label">Email address</label>
+                                        <input type="email" class="form-control" id="emailInput" placeholder="name@example.com" required>
+                                        <div class="invalid-feedback">Please enter a valid email.</div>
+                                    </div>
+
+                                    <div class="mb-3 position-relative">
+                                        <label for="passwordInput" class="form-label">Password</label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" id="passwordInput" placeholder="••••••••" minlength="6" required>
+                                            <button class="btn btn-outline-secondary password-toggle" type="button" id="passwordToggle" aria-label="Show password">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                                    </div>
+
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="rememberCheck">
+                                            <label class="form-check-label" for="rememberCheck">
+                                                Remember me
+                                            </label>
+                                        </div>
+                                        <a href="#" class="small text-decoration-none">Forgot password?</a>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">Log in</button>
+                                        <button type="button" class="btn btn-outline-secondary" id="googleLoginBtn">
+                                            <i class="bi bi-google me-1"></i> Continue with Google
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <p class="text-center mt-4 mb-0 small" id="loginSwitch">Don't have an account? <a href="#" class="text-decoration-none" id="goToRegister">Register</a></p>
+
+                                <!-- Register Form -->
+                                <form id="registerForm" class="d-none mt-3" novalidate>
+                                    <h2 class="h4 mb-1 text-center">Create account</h2>
+                                    <p class="text-secondary text-center mb-4">Sign up to get started</p>
+
+                                    <div id="registerError" class="alert alert-danger d-none" role="alert"></div>
+
+                                    <div class="mb-3">
+                                        <label for="regNameInput" class="form-label">Full name</label>
+                                        <input type="text" class="form-control" id="regNameInput" placeholder="Your name" required>
+                                        <div class="invalid-feedback">Please enter your name.</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="regEmailInput" class="form-label">Email address</label>
+                                        <input type="email" class="form-control" id="regEmailInput" placeholder="name@example.com" required>
+                                        <div class="invalid-feedback">Please enter a valid email.</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="regDobInput" class="form-label">Date of birth (yyyy/mm/dd)</label>
+                                        <input type="date" class="form-control" id="regDobInput" placeholder="yyyy/mm/dd" required>
+                                        <div class="invalid-feedback">Please enter a valid birth date (13–120 years).</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="regPasswordInput" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="regPasswordInput" placeholder="••••••••" minlength="6" required>
+                                        <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="regConfirmInput" class="form-label">Confirm password</label>
+                                        <input type="password" class="form-control" id="regConfirmInput" placeholder="••••••••" minlength="6" required>
+                                        <div class="invalid-feedback">Passwords must match.</div>
+                                    </div>
+
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+                                        <label class="form-check-label" for="termsCheck">
+                                            I agree to the Terms of Use and Privacy Policy
+                                        </label>
+                                        <div class="invalid-feedback">You must agree before submitting.</div>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">Register</button>
+                                    </div>
+
+                                    <p class="text-center mt-4 mb-0 small">Already have an account? <a href="#" class="text-decoration-none" id="goToLogin">Log in</a></p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- الجانب الأيسر - اللوجو ومعلومات الاتصال -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="footer-left">
+                        <div class="footer-logo mb-3">
+                            <img src="../img/119795-OQD2JI-578.jpg" alt="Logo" class="footer-logo-img">
+                            <span class="footer-brand">Your Brand</span>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="bi bi-telephone"></i>
+                                <span>+20 123 456 7890</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="bi bi-envelope"></i>
+                                <span>info@yourcompany.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الجانب الأيمن - أيقونات وسائل التواصل -->
+                <div class="col-lg-6 col-md-12">
+                    <div class="footer-right">
+                        <div class="social-links">
+                            <h5 class="social-title">Follow Us</h5>
+                            <div class="social-icons-container">
+                                <a href="#" class="social-link facebook">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="#" class="social-link linkedin">
+                                    <i class="bi bi-linkedin"></i>
+                                </a>
+                                <a href="#" class="social-link twitter">
+                                    <i class="bi bi-twitter-x"></i>
+                                </a>
+                                <a href="#" class="social-link github">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- حقوق النشر -->
+            <div class="footer-bottom text-center">
+                <p>&copy; 2024 Your Company. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../script.js"></script>
+</body>
+</html>

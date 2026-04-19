@@ -1,0 +1,585 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+/* Custom styles for  */
+
+/* header style for index page */
+ header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: top 0.4s ease;
+    background: white; /* يخلي الخلفية ثابتة */
+  }
+
+  .nav-link {
+    transition: 0.3s;
+    color: #000; /* اللون الافتراضي */
+  }
+
+  .nav-link:hover {
+    color: #0d6efd !important; /* الأزرق عند hover */
+  }
+
+  /* اللينك الحالي */
+  .nav-link.active {
+    color: #0d6efd !important;
+    font-weight: bold;
+    pointer-events: none; /* يمنع hover والضغط */
+  }
+
+  /* تنسيق اللوجو */
+  .logo {
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.1);
+  }
+
+  /* Hamburger Menu Styles */
+  .mobile-menu-toggle {
+    display: none;
+  }
+
+  .hamburger-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 30px;
+  }
+
+  .hamburger-btn span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: #333;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-menu-content {
+    padding: 20px;
+  }
+
+  .mobile-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+  }
+
+  .mobile-nav li {
+    margin-bottom: 10px;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: 12px 0;
+    color: #333;
+    text-decoration: none;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #eee;
+    transition: color 0.3s ease;
+  }
+
+  .mobile-nav-link:hover {
+    color: #0d6efd;
+  }
+
+  .mobile-menu-actions {
+    margin-top: 20px;
+  }
+
+  /* Desktop Navigation Styles */
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .desktop-nav .nav {
+    margin: 0;
+    gap: 15px;
+  }
+
+  .desktop-nav .nav-link {
+    padding: 8px 0;
+    font-weight: 500;
+  }
+
+  /* Mobile Menu Toggle */
+  .mobile-menu-toggle {
+    display: none;
+  }
+
+  /* Hide desktop nav on mobile */
+  @media (max-width: 999px) {
+    .desktop-nav {
+      display: none !important;
+    }
+    
+    .mobile-menu-toggle {
+      display: block;
+    }
+  }
+
+
+
+
+/*------------Slider style scand part------------*/
+/* GLOBAL STYLES
+-------------------------------------------------- */
+/* Padding below the footer and lighter body text */
+
+body {
+  color: #5a5a5a;
+}
+
+/* CUSTOMIZE THE CAROUSEL
+-------------------------------------------------- */
+
+/* Carousel base class */
+.carousel {
+  margin-bottom: 4rem;
+}
+
+/* Since positioning the image, we need to help out the caption */
+
+.carousel-caption {
+  top: 25rem;
+  bottom: auto;
+  z-index: 10;
+}
+
+/* Declare heights because of positioning of img element */
+
+.carousel-item {
+  height: 50rem;
+}
+
+.carousel-item > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  height: 50rem;
+}
+
+/* MARKETING CONTENT
+-------------------------------------------------- */
+
+/* Center align the text within the three columns below the carousel */
+
+.marketing .col-lg-4 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.marketing h2 {
+  font-weight: 400;
+}
+
+/* rtl:begin:ignore */
+
+.marketing .col-lg-4 p {
+  margin-right: .75rem;
+  margin-left: .75rem;
+}
+
+/* rtl:end:ignore */
+
+/* Featurettes
+------------------------- */
+
+.featurette-divider {
+  margin: 5rem 0; /* Space out the Bootstrap <hr> more */
+}
+
+/* Thin out the marketing headings */
+
+.featurette-heading {
+  font-weight: 300;
+  line-height: 1;
+  /* rtl:remove */
+  letter-spacing: -.05rem;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+.carousel-caption {
+  z-index: 2;
+}
+
+/*-----------------Slider style 3'th part(home)-----------------*/
+
+/*-----------------Make box have mine height and flex height-----------------*/
+
+.col-lg-4 {
+  display: flex;
+  justify-content: center;
+}
+
+.box {
+  background: rgba(255, 255, 255, 0.7); 
+  border-radius: 20px;                  
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-align: center;
+  min-height: 450px; 
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;     
+  gap: 5px;              
+}
+
+.marketing .col-lg-4 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 500px;
+}
+
+.marketing .col-lg-4:hover {
+  transform: translateY(-5px);         
+}
+
+/*-----------------Make caver on imge-----------------*/
+.hero-imge {
+  height: 350px;        /* الطول اللي انت عايزه */
+  width: 100%;          /* تاخد العرض بالكامل */
+  object-fit: contain;  /* الصورة كلها تظهر من غير قص */
+  border-radius: 15px;   /* حواف ناعمة */
+  background-color: #f8f9fa;  /* لون خلفية خفيف لو في فراغ حوالين الصورة */
+}
+
+/* RESPONSIVE CSS
+-------------------------------------------------- */
+
+@media (min-width: 40em) {
+  /* Bump up size of carousel content */
+  .carousel-caption p {
+    margin-bottom: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .featurette-heading {
+    font-size: 50px;
+  }
+}
+
+@media (min-width: 62em) {
+  .featurette-heading {
+    margin-top: 7rem;
+  }
+}
+
+
+
+
+/*-----------------Slider style 4'th part (home)-----------------*/
+/* ======= About Section Styles ======= */
+    .about-section {
+      background-color: #1e2a36; /* خلفية غامقة - Dark background */
+      padding: 60px 0;
+    }
+
+    .about-section h6 {
+      color: #b0c4d4; /* عنوان صغير رمادي فاتح - Light gray subtitle */
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .about-section h2 {
+      color: #ffffff; /* العنوان الرئيسي أبيض - White main title */
+      font-weight: bold;
+    }
+
+    .about-section p.lead {
+      color: #d0d6db; /* النصوص الرئيسية رمادي فاتح - Light gray text */
+      font-style: italic;
+    }
+
+    /* ✅ القائمة اللي فيها العلامات */
+    .check-list {
+      list-style: none; /* نشيل التنقيط - Remove bullets */
+      padding: 0;
+    }
+
+    .check-list li {
+      color: #f1f1f1; /* لون أبيض فاتح للنصوص */
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      font-size: 1.05rem;
+    }
+
+    .check-list li i {
+      color: #0dcaf0; /* لون أيقونة أزرق سماوي - Bootstrap Info color */
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    /* ✅ زرار "Read More" */
+    .btn-read {
+      background-color: #0dcaf0; /* زر أزرق سماوي */
+      color: #1e2a36; /* النص غامق */
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-read:hover {
+      background-color: #0bb8de; /* لون أزرق أغمق عند hover */
+      color: #fff; /* النص أبيض */
+    }
+
+    /* ✅ صور الجانب */
+    .about-images img {
+      border-radius: 12px; /* حواف ناعمة للصور */
+      margin-bottom: 15px;
+      object-fit: cover;
+      height: 50px;
+    }
+
+/* ======= Footer Styles ======= */
+.footer {
+    background-color: #ffffff;
+    padding: 90px 0 20px;
+    border-top: 1px solid #e9ecef;
+    margin-top: 60px;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-logo-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.footer-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #666;
+    font-size: 1rem;
+}
+
+.contact-item i {
+    color: #0d6efd;
+    font-size: 1.2rem;
+    width: 20px;
+}
+
+.footer-right {
+    text-align: right;
+}
+
+.social-title {
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.social-links .social-title {
+    margin: 0 0 15px 0;
+}
+
+.social-icons-container {
+    display: flex;
+    gap: 15px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.social-link.facebook {
+    background-color: #1877f2;
+    color: white;
+}
+
+.social-link.linkedin {
+    background-color: #0077b5;
+    color: white;
+}
+
+.social-link.twitter {
+    background-color: #000000;
+    color: white;
+}
+
+.social-link.github {
+    background-color: #333333;
+    color: white;
+}
+
+.social-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    color: white;
+}
+
+.footer-bottom {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+    .footer-right {
+        text-align: center;
+        margin-top: 30px;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .footer-left {
+        text-align: center;
+        align-items: center;
+    }
+    
+    .footer-logo {
+        justify-content: center;
+    }
+    
+    .contact-info {
+        align-items: center;
+    }
+    
+    .footer-bottom {
+        text-align: center;
+    }
+    
+    .social-links {
+        align-items: center;
+    }
+    
+    .social-icons-container {
+        justify-content: center;
+    }
+}
+
+
+/* ======= Auth (Login) Styles ======= */
+.auth-card {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+}
+
+.password-toggle {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+#loginError {
+  margin-bottom: 1rem;
+}
+
+/* Make inputs comfortable on small screens */
+@media (max-width: 576px) {
+  .auth-card .btn {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+/* Optional: link hover for auth switch */
+.auth-card a.text-decoration-none:hover {
+  text-decoration: underline !important;
+}
